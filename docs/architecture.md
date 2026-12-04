@@ -7,16 +7,16 @@
 ```mermaid
 graph LR
     subgraph External Dependencies
-        E0["uvicorn"]
-        E1["torch"]
-        E2["fastapi"]
-        E3["asyncio"]
-        E4["time"]
-        E5["hashlib"]
-        E6["uuid"]
-        E7["functools"]
-        E8["signal"]
-        E9["collections"]
+        E0["unittest"]
+        E1["time"]
+        E2["torch"]
+        E3["subprocess"]
+        E4["asyncio"]
+        E5["math"]
+        E6["streamlit"]
+        E7["signal"]
+        E8["uuid"]
+        E9["http"]
     end
     subgraph Core System
         API["FastAPI App"]
@@ -105,12 +105,12 @@ graph TD
     F9 -->|imports| F1
     F11 -->|imports| F1
     F12 -->|imports| F7
-    F13 -->|imports| F7
     F13 -->|imports| F1
-    F14 -->|imports| F7
+    F13 -->|imports| F7
     F14 -->|imports| F1
-    F15 -->|imports| F7
+    F14 -->|imports| F7
     F15 -->|imports| F1
+    F15 -->|imports| F7
     F17 -->|imports| F1
     F17 -->|imports| F7
     F18 -->|imports| F7
