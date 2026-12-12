@@ -8,15 +8,15 @@
 graph LR
     subgraph External Dependencies
         E0["signal"]
-        E1["unittest"]
-        E2["asyncio"]
-        E3["pydantic"]
-        E4["httpx"]
-        E5["collections"]
-        E6["random"]
-        E7["uuid"]
-        E8["functools"]
-        E9["torch"]
+        E1["collections"]
+        E2["builtins"]
+        E3["subprocess"]
+        E4["random"]
+        E5["socket"]
+        E6["http"]
+        E7["argparse"]
+        E8["torch"]
+        E9["hashlib"]
     end
     subgraph Core System
         API["FastAPI App"]
@@ -97,22 +97,22 @@ graph TD
     F32["test_llm_features.py"]
     click F32 "tests/test_llm_features.py" "Go to source"
     F0 -->|imports| F7
-    F3 -->|imports| F1
     F3 -->|imports| F7
+    F3 -->|imports| F1
     F4 -->|imports| F11
     F6 -->|imports| F0
-    F9 -->|imports| F7
     F9 -->|imports| F1
+    F9 -->|imports| F7
     F11 -->|imports| F1
     F12 -->|imports| F7
-    F13 -->|imports| F1
     F13 -->|imports| F7
-    F14 -->|imports| F1
+    F13 -->|imports| F1
     F14 -->|imports| F7
-    F15 -->|imports| F1
+    F14 -->|imports| F1
     F15 -->|imports| F7
-    F17 -->|imports| F1
+    F15 -->|imports| F1
     F17 -->|imports| F7
+    F17 -->|imports| F1
     F18 -->|imports| F7
     F19 -->|imports| F7
     F20 -->|imports| F7
