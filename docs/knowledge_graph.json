@@ -2,16 +2,16 @@
   "files": {
     "app.py": {
       "imports": [
-        "pydantic",
-        "dataclasses",
         "env",
-        "pathlib",
+        "uuid",
+        "os",
+        "uvicorn",
+        "fastapi",
         "contextlib",
         "typing",
-        "uvicorn",
-        "os",
-        "uuid",
-        "fastapi"
+        "pydantic",
+        "pathlib",
+        "dataclasses"
       ],
       "endpoints": [],
       "classes": [
@@ -49,27 +49,56 @@
     },
     "frontend_test.py": {
       "imports": [
-        "asyncio",
-        "playwright"
+        "playwright",
+        "asyncio"
       ],
       "endpoints": [],
       "classes": [],
       "functions": [],
       "env_vars": []
     },
+    "inference.py": {
+      "imports": [
+        "env",
+        "sys",
+        "re",
+        "os",
+        "openai",
+        "httpx",
+        "pydantic",
+        "typing",
+        "json",
+        "asyncio"
+      ],
+      "endpoints": [],
+      "classes": [],
+      "functions": [
+        "run_task",
+        "main"
+      ],
+      "env_vars": [
+        "RAG_ENV_URL",
+        "ALLOW_BASELINE_FALLBACK",
+        "RAG_ENV_TASK",
+        "API_KEY",
+        "MODEL_NAME",
+        "HF_TOKEN",
+        "API_BASE_URL"
+      ]
+    },
     "validate.py": {
       "imports": [
-        "http",
-        "json",
-        "httpx",
-        "time",
-        "pathlib",
-        "signal",
+        "sys",
         "os",
-        "threading",
+        "httpx",
+        "http",
+        "signal",
         "socket",
+        "threading",
+        "json",
         "subprocess",
-        "sys"
+        "pathlib",
+        "time"
       ],
       "endpoints": [],
       "classes": [
@@ -90,50 +119,6 @@
       ],
       "env_vars": []
     },
-    "inference.py": {
-      "imports": [
-        "pydantic",
-        "openai",
-        "asyncio",
-        "json",
-        "httpx",
-        "env",
-        "typing",
-        "os",
-        "sys",
-        "re"
-      ],
-      "endpoints": [],
-      "classes": [],
-      "functions": [
-        "run_task",
-        "main"
-      ],
-      "env_vars": [
-        "API_KEY",
-        "API_BASE_URL",
-        "HF_TOKEN",
-        "MODEL_NAME",
-        "ALLOW_BASELINE_FALLBACK",
-        "RAG_ENV_URL",
-        "RAG_ENV_TASK"
-      ]
-    },
-    "server/app.py": {
-      "imports": [
-        "app",
-        "argparse",
-        "uvicorn",
-        "pathlib",
-        "sys"
-      ],
-      "endpoints": [],
-      "classes": [],
-      "functions": [
-        "main"
-      ],
-      "env_vars": []
-    },
     "server/__init__.py": {
       "imports": [],
       "endpoints": [],
@@ -141,53 +126,228 @@
       "functions": [],
       "env_vars": []
     },
-    "tests/test_environment.py": {
+    "server/app.py": {
       "imports": [
-        "asyncio",
-        "env",
-        "pathlib",
-        "random",
-        "sys"
+        "sys",
+        "argparse",
+        "uvicorn",
+        "app",
+        "pathlib"
       ],
       "endpoints": [],
       "classes": [],
       "functions": [
-        "test_reset_returns_valid_observation",
-        "test_select_chunk_within_budget",
-        "test_select_chunk_over_budget_penalized",
-        "test_compress_chunk_reduces_tokens",
-        "test_submit_answer_ends_episode",
-        "test_grader_deterministic",
-        "test_all_tasks_reachable",
-        "test_hard_task_harder_than_easy",
-        "test_bad_action_returns_error",
-        "test_close_env",
-        "run_sequence"
+        "main"
       ],
       "env_vars": []
     },
-    "tests/test_inference_proxy.py": {
+    "env/__init__.py": {
+      "imports": [],
+      "endpoints": [],
+      "classes": [],
+      "functions": [],
+      "env_vars": []
+    },
+    "env/models.py": {
       "imports": [
-        "http",
         "__future__",
-        "json",
-        "httpx",
-        "time",
-        "pathlib",
-        "os",
-        "threading",
-        "socket",
-        "subprocess",
-        "sys"
+        "typing",
+        "pydantic"
       ],
       "endpoints": [],
       "classes": [
-        "ProxyHandler"
+        "ChunkSummary",
+        "RagObservation",
+        "RagAction",
+        "RagReward"
       ],
       "functions": [
-        "test_inference_uses_proxy_api_key",
-        "do_POST",
-        "log_message"
+        "validate_non_empty_text",
+        "validate_keywords",
+        "validate_required_strings",
+        "validate_ids",
+        "validate_report_requirements",
+        "validate_feedback",
+        "validate_budget_and_aliases",
+        "normalize_optional_strings",
+        "validate_action_semantics",
+        "validate_total_bound"
+      ],
+      "env_vars": []
+    },
+    "env/graders.py": {
+      "imports": [
+        "__future__",
+        "env",
+        "re",
+        "dataclasses"
+      ],
+      "endpoints": [],
+      "classes": [
+        "GraderResult",
+        "TaskGrader"
+      ],
+      "functions": [
+        "grade"
+      ],
+      "env_vars": []
+    },
+    "env/corpus.py": {
+      "imports": [
+        "os",
+        "__future__",
+        "typing",
+        "pydantic",
+        "pathlib",
+        "json"
+      ],
+      "endpoints": [],
+      "classes": [
+        "Chunk"
+      ],
+      "functions": [
+        "resolve_corpus_path",
+        "list_corpus_families",
+        "load_corpus",
+        "get_chunks_by_domain",
+        "get_chunk_by_id"
+      ],
+      "env_vars": [
+        "RAG_CORPUS_PATH",
+        "RAG_CORPUS_FAMILY"
+      ]
+    },
+    "env/llm_runtime.py": {
+      "imports": [
+        "re",
+        "os",
+        "openai",
+        "__future__",
+        "typing",
+        "json",
+        "dataclasses",
+        "asyncio"
+      ],
+      "endpoints": [],
+      "classes": [
+        "JsonCallResult"
+      ],
+      "functions": [
+        "model_name",
+        "resolve_llm_credentials",
+        "llm_configured"
+      ],
+      "env_vars": [
+        "HF_TOKEN",
+        "API_BASE_URL",
+        "MODEL_NAME",
+        "API_KEY"
+      ]
+    },
+    "env/llm_services.py": {
+      "imports": [
+        "__future__",
+        "typing",
+        "env"
+      ],
+      "endpoints": [],
+      "classes": [],
+      "functions": [],
+      "env_vars": []
+    },
+    "env/environment.py": {
+      "imports": [
+        "env",
+        "re",
+        "os",
+        "__future__",
+        "typing",
+        "pathlib",
+        "dataclasses"
+      ],
+      "endpoints": [],
+      "classes": [
+        "StepResult",
+        "RagContextOptimizerEnv"
+      ],
+      "functions": [],
+      "env_vars": [
+        "RAG_CORPUS_PATH",
+        "RAG_CORPUS_FAMILY",
+        "ENABLE_PROJECT_CORPUS"
+      ]
+    },
+    "env/context_tuner.py": {
+      "imports": [
+        "math",
+        "env",
+        "re",
+        "__future__",
+        "torch",
+        "typing",
+        "hashlib",
+        "dataclasses"
+      ],
+      "endpoints": [],
+      "classes": [
+        "DemoCase",
+        "TunedChunkScore",
+        "ContextTuningResult",
+        "ContextTunedPlanner"
+      ],
+      "functions": [
+        "tune"
+      ],
+      "env_vars": []
+    },
+    "env/prompt_optimizer.py": {
+      "imports": [
+        "env",
+        "re",
+        "__future__",
+        "typing",
+        "dataclasses"
+      ],
+      "endpoints": [],
+      "classes": [
+        "PromptOptimizationResult"
+      ],
+      "functions": [],
+      "env_vars": []
+    },
+    "env/tasks.py": {
+      "imports": [
+        "__future__",
+        "typing",
+        "dataclasses"
+      ],
+      "endpoints": [],
+      "classes": [
+        "Task"
+      ],
+      "functions": [],
+      "env_vars": []
+    },
+    "env/retriever.py": {
+      "imports": [
+        "math",
+        "env",
+        "re",
+        "__future__",
+        "collections",
+        "typing",
+        "functools"
+      ],
+      "endpoints": [],
+      "classes": [
+        "HybridRetriever"
+      ],
+      "functions": [
+        "bm25_score",
+        "keyword_overlap_score",
+        "hybrid_score",
+        "rank_chunks",
+        "get_ground_truth_relevant"
       ],
       "env_vars": []
     },
@@ -229,101 +389,13 @@
       ],
       "env_vars": []
     },
-    "tests/test_environment_extra.py": {
-      "imports": [
-        "pytest",
-        "env"
-      ],
-      "endpoints": [],
-      "classes": [],
-      "functions": [],
-      "env_vars": []
-    },
-    "tests/test_streamlit_app.py": {
-      "imports": [
-        "streamlit_app",
-        "unittest",
-        "pathlib",
-        "sys"
-      ],
-      "endpoints": [],
-      "classes": [],
-      "functions": [
-        "test_api_get_error"
-      ],
-      "env_vars": []
-    },
-    "tests/test_inference.py": {
-      "imports": [
-        "inference",
-        "pathlib",
-        "sys"
-      ],
-      "endpoints": [],
-      "classes": [],
-      "functions": [
-        "test_clamp_score"
-      ],
-      "env_vars": []
-    },
-    "tests/test_inference_coverage.py": {
-      "imports": [
-        "inference",
-        "json"
-      ],
-      "endpoints": [],
-      "classes": [],
-      "functions": [
-        "test_fallback_plan",
-        "test_fallback_action_prioritize",
-        "test_fallback_action_inspect",
-        "test_fallback_action_inspect_limit",
-        "test_fallback_action_set_plan",
-        "test_fallback_action_summarize",
-        "test_fallback_action_submit",
-        "test_build_user_prompt"
-      ],
-      "env_vars": []
-    },
-    "tests/test_llm_runtime.py": {
-      "imports": [
-        "__future__",
-        "pytest",
-        "json",
-        "env",
-        "pathlib",
-        "sys"
-      ],
-      "endpoints": [],
-      "classes": [],
-      "functions": [
-        "test_extract_json_object_valid_json",
-        "test_extract_json_object_with_markdown",
-        "test_extract_json_object_invalid_json",
-        "test_extract_json_object_malformed_json_fallback"
-      ],
-      "env_vars": []
-    },
-    "tests/test_graders.py": {
-      "imports": [
-        "env",
-        "pathlib",
-        "sys"
-      ],
-      "endpoints": [],
-      "classes": [],
-      "functions": [
-        "test_tokenize"
-      ],
-      "env_vars": []
-    },
     "tests/test_prompt_optimizer.py": {
       "imports": [
+        "env",
+        "sys",
         "__future__",
         "pytest",
-        "env",
-        "pathlib",
-        "sys"
+        "pathlib"
       ],
       "endpoints": [],
       "classes": [
@@ -352,12 +424,50 @@
       ],
       "env_vars": []
     },
+    "tests/test_llm_runtime.py": {
+      "imports": [
+        "env",
+        "sys",
+        "__future__",
+        "pytest",
+        "pathlib",
+        "json"
+      ],
+      "endpoints": [],
+      "classes": [],
+      "functions": [
+        "test_extract_json_object_valid_json",
+        "test_extract_json_object_with_markdown",
+        "test_extract_json_object_invalid_json",
+        "test_extract_json_object_malformed_json_fallback"
+      ],
+      "env_vars": []
+    },
+    "tests/test_inference_coverage.py": {
+      "imports": [
+        "inference",
+        "json"
+      ],
+      "endpoints": [],
+      "classes": [],
+      "functions": [
+        "test_fallback_plan",
+        "test_fallback_action_prioritize",
+        "test_fallback_action_inspect",
+        "test_fallback_action_inspect_limit",
+        "test_fallback_action_set_plan",
+        "test_fallback_action_summarize",
+        "test_fallback_action_submit",
+        "test_build_user_prompt"
+      ],
+      "env_vars": []
+    },
     "tests/test_server_app.py": {
       "imports": [
         "unittest",
+        "sys",
         "pathlib",
-        "server",
-        "sys"
+        "server"
       ],
       "endpoints": [],
       "classes": [],
@@ -367,54 +477,18 @@
       ],
       "env_vars": []
     },
-    "tests/test_corpus.py": {
-      "imports": [
-        "env"
-      ],
-      "endpoints": [],
-      "classes": [],
-      "functions": [
-        "test_list_corpus_families"
-      ],
-      "env_vars": []
-    },
-    "tests/test_llm_features.py": {
-      "imports": [
-        "app",
-        "http",
-        "json",
-        "pathlib",
-        "contextlib",
-        "threading",
-        "socket",
-        "sys",
-        "fastapi"
-      ],
-      "endpoints": [],
-      "classes": [
-        "Handler"
-      ],
-      "functions": [
-        "fake_llm_server",
-        "test_optimize_step_uses_llm",
-        "test_optimize_prompt_uses_llm",
-        "do_POST",
-        "log_message"
-      ],
-      "env_vars": []
-    },
     "tests/test_api.py": {
       "imports": [
-        "app",
-        "pydantic",
+        "sys",
+        "os",
         "unittest",
         "pytest",
-        "dataclasses",
         "builtins",
+        "app",
+        "fastapi",
+        "pydantic",
         "pathlib",
-        "os",
-        "sys",
-        "fastapi"
+        "dataclasses"
       ],
       "endpoints": [],
       "classes": [
@@ -447,13 +521,99 @@
       ],
       "env_vars": []
     },
+    "tests/test_inference.py": {
+      "imports": [
+        "sys",
+        "pathlib",
+        "inference"
+      ],
+      "endpoints": [],
+      "classes": [],
+      "functions": [
+        "test_clamp_score"
+      ],
+      "env_vars": []
+    },
+    "tests/test_inference_proxy.py": {
+      "imports": [
+        "sys",
+        "os",
+        "__future__",
+        "httpx",
+        "http",
+        "socket",
+        "threading",
+        "json",
+        "subprocess",
+        "pathlib",
+        "time"
+      ],
+      "endpoints": [],
+      "classes": [
+        "ProxyHandler"
+      ],
+      "functions": [
+        "test_inference_uses_proxy_api_key",
+        "do_POST",
+        "log_message"
+      ],
+      "env_vars": []
+    },
+    "tests/test_graders.py": {
+      "imports": [
+        "sys",
+        "env",
+        "pathlib"
+      ],
+      "endpoints": [],
+      "classes": [],
+      "functions": [
+        "test_tokenize"
+      ],
+      "env_vars": []
+    },
+    "tests/test_environment_extra.py": {
+      "imports": [
+        "pytest",
+        "env"
+      ],
+      "endpoints": [],
+      "classes": [],
+      "functions": [],
+      "env_vars": []
+    },
+    "tests/test_streamlit_app.py": {
+      "imports": [
+        "unittest",
+        "sys",
+        "streamlit_app",
+        "pathlib"
+      ],
+      "endpoints": [],
+      "classes": [],
+      "functions": [
+        "test_api_get_error"
+      ],
+      "env_vars": []
+    },
+    "tests/test_corpus.py": {
+      "imports": [
+        "env"
+      ],
+      "endpoints": [],
+      "classes": [],
+      "functions": [
+        "test_list_corpus_families"
+      ],
+      "env_vars": []
+    },
     "tests/test_fallback_logic.py": {
       "imports": [
-        "app",
+        "sys",
         "unittest",
         "pytest",
-        "pathlib",
-        "sys"
+        "app",
+        "pathlib"
       ],
       "endpoints": [],
       "classes": [
@@ -477,270 +637,110 @@
       ],
       "env_vars": []
     },
-    "env/models.py": {
+    "tests/test_environment.py": {
       "imports": [
-        "pydantic",
-        "typing",
-        "__future__"
-      ],
-      "endpoints": [],
-      "classes": [
-        "ChunkSummary",
-        "RagObservation",
-        "RagAction",
-        "RagReward"
-      ],
-      "functions": [
-        "validate_non_empty_text",
-        "validate_keywords",
-        "validate_required_strings",
-        "validate_ids",
-        "validate_report_requirements",
-        "validate_feedback",
-        "validate_budget_and_aliases",
-        "normalize_optional_strings",
-        "validate_action_semantics",
-        "validate_total_bound"
-      ],
-      "env_vars": []
-    },
-    "env/tasks.py": {
-      "imports": [
-        "dataclasses",
-        "typing",
-        "__future__"
-      ],
-      "endpoints": [],
-      "classes": [
-        "Task"
-      ],
-      "functions": [],
-      "env_vars": []
-    },
-    "env/retriever.py": {
-      "imports": [
-        "__future__",
-        "collections",
-        "functools",
-        "math",
+        "random",
         "env",
-        "typing",
-        "re"
-      ],
-      "endpoints": [],
-      "classes": [
-        "HybridRetriever"
-      ],
-      "functions": [
-        "bm25_score",
-        "keyword_overlap_score",
-        "hybrid_score",
-        "rank_chunks",
-        "get_ground_truth_relevant"
-      ],
-      "env_vars": []
-    },
-    "env/llm_services.py": {
-      "imports": [
-        "env",
-        "typing",
-        "__future__"
+        "sys",
+        "pathlib",
+        "asyncio"
       ],
       "endpoints": [],
       "classes": [],
-      "functions": [],
+      "functions": [
+        "test_reset_returns_valid_observation",
+        "test_select_chunk_within_budget",
+        "test_select_chunk_over_budget_penalized",
+        "test_compress_chunk_reduces_tokens",
+        "test_submit_answer_ends_episode",
+        "test_grader_deterministic",
+        "test_all_tasks_reachable",
+        "test_hard_task_harder_than_easy",
+        "test_bad_action_returns_error",
+        "test_close_env",
+        "run_sequence"
+      ],
       "env_vars": []
     },
-    "env/corpus.py": {
+    "tests/test_llm_features.py": {
       "imports": [
-        "pydantic",
-        "__future__",
+        "sys",
+        "http",
+        "contextlib",
+        "fastapi",
+        "socket",
+        "threading",
         "json",
-        "pathlib",
-        "typing",
-        "os"
+        "app",
+        "pathlib"
       ],
       "endpoints": [],
       "classes": [
-        "Chunk"
+        "Handler"
       ],
       "functions": [
-        "resolve_corpus_path",
-        "list_corpus_families",
-        "load_corpus",
-        "get_chunks_by_domain",
-        "get_chunk_by_id"
-      ],
-      "env_vars": [
-        "RAG_CORPUS_FAMILY",
-        "RAG_CORPUS_PATH"
-      ]
-    },
-    "env/prompt_optimizer.py": {
-      "imports": [
-        "__future__",
-        "dataclasses",
-        "env",
-        "typing",
-        "re"
-      ],
-      "endpoints": [],
-      "classes": [
-        "PromptOptimizationResult"
-      ],
-      "functions": [],
-      "env_vars": []
-    },
-    "env/context_tuner.py": {
-      "imports": [
-        "__future__",
-        "dataclasses",
-        "math",
-        "hashlib",
-        "env",
-        "typing",
-        "torch",
-        "re"
-      ],
-      "endpoints": [],
-      "classes": [
-        "DemoCase",
-        "TunedChunkScore",
-        "ContextTuningResult",
-        "ContextTunedPlanner"
-      ],
-      "functions": [
-        "tune"
+        "fake_llm_server",
+        "test_optimize_step_uses_llm",
+        "test_optimize_prompt_uses_llm",
+        "do_POST",
+        "log_message"
       ],
       "env_vars": []
-    },
-    "env/__init__.py": {
-      "imports": [],
-      "endpoints": [],
-      "classes": [],
-      "functions": [],
-      "env_vars": []
-    },
-    "env/graders.py": {
-      "imports": [
-        "env",
-        "dataclasses",
-        "__future__",
-        "re"
-      ],
-      "endpoints": [],
-      "classes": [
-        "GraderResult",
-        "TaskGrader"
-      ],
-      "functions": [
-        "grade"
-      ],
-      "env_vars": []
-    },
-    "env/environment.py": {
-      "imports": [
-        "__future__",
-        "dataclasses",
-        "env",
-        "pathlib",
-        "typing",
-        "os",
-        "re"
-      ],
-      "endpoints": [],
-      "classes": [
-        "StepResult",
-        "RagContextOptimizerEnv"
-      ],
-      "functions": [],
-      "env_vars": [
-        "RAG_CORPUS_FAMILY",
-        "RAG_CORPUS_PATH",
-        "ENABLE_PROJECT_CORPUS"
-      ]
-    },
-    "env/llm_runtime.py": {
-      "imports": [
-        "openai",
-        "__future__",
-        "asyncio",
-        "json",
-        "dataclasses",
-        "typing",
-        "os",
-        "re"
-      ],
-      "endpoints": [],
-      "classes": [
-        "JsonCallResult"
-      ],
-      "functions": [
-        "model_name",
-        "resolve_llm_credentials",
-        "llm_configured"
-      ],
-      "env_vars": [
-        "HF_TOKEN",
-        "API_KEY",
-        "MODEL_NAME",
-        "API_BASE_URL"
-      ]
     }
   },
   "frameworks": [
+    "Streamlit",
     "FastAPI",
-    "Pydantic",
-    "Streamlit"
+    "Pydantic"
   ],
   "external_deps": [
-    "__future__",
-    "collections",
-    "pytest",
-    "functools",
-    "subprocess",
-    "random",
-    "unittest",
-    "openai",
-    "httpx",
-    "builtins",
-    "time",
-    "streamlit",
-    "signal",
-    "pydantic",
-    "http",
+    "uuid",
+    "fastapi",
     "playwright",
+    "functools",
+    "streamlit",
     "asyncio",
     "math",
-    "hashlib",
-    "uvicorn",
-    "socket",
-    "uuid",
-    "torch",
+    "random",
     "argparse",
+    "uvicorn",
+    "pytest",
+    "builtins",
+    "hashlib",
+    "torch",
+    "pydantic",
+    "unittest",
+    "http",
+    "collections",
+    "signal",
+    "openai",
+    "httpx",
+    "__future__",
+    "socket",
     "threading",
-    "fastapi"
+    "subprocess",
+    "time"
   ],
   "internal_imports": [
-    "app",
-    "inference",
-    "streamlit_app",
     "env",
-    "server"
+    "streamlit_app",
+    "app",
+    "server",
+    "inference"
   ],
   "api_endpoints": [],
   "env_vars": [
-    "API_KEY",
-    "API_BASE_URL",
-    "HF_TOKEN",
-    "RAG_CORPUS_FAMILY",
-    "DEBUG_LOG_REQUESTS",
-    "MODEL_NAME",
-    "ENABLE_PROJECT_CORPUS",
-    "ALLOW_BASELINE_FALLBACK",
-    "RAG_CORPUS_PATH",
     "RAG_ENV_URL",
-    "RAG_ENV_TASK"
+    "RAG_CORPUS_FAMILY",
+    "RAG_CORPUS_PATH",
+    "ALLOW_BASELINE_FALLBACK",
+    "RAG_ENV_TASK",
+    "ENABLE_PROJECT_CORPUS",
+    "API_KEY",
+    "MODEL_NAME",
+    "HF_TOKEN",
+    "API_BASE_URL",
+    "DEBUG_LOG_REQUESTS"
   ],
   "metadata": {
     "dependencies": [
