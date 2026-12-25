@@ -8,15 +8,15 @@
 graph LR
     subgraph External Dependencies
         E0["collections"]
-        E1["signal"]
-        E2["math"]
-        E3["socket"]
-        E4["builtins"]
-        E5["random"]
-        E6["pydantic"]
-        E7["__future__"]
-        E8["streamlit"]
-        E9["uvicorn"]
+        E1["time"]
+        E2["socket"]
+        E3["math"]
+        E4["uvicorn"]
+        E5["__future__"]
+        E6["functools"]
+        E7["subprocess"]
+        E8["httpx"]
+        E9["streamlit"]
     end
     subgraph Core System
         API["FastAPI App"]
@@ -99,18 +99,18 @@ graph TD
     F0 -->|imports| F5
     F1 -->|imports| F5
     F4 -->|imports| F14
-    F6 -->|imports| F5
     F6 -->|imports| F0
+    F6 -->|imports| F5
     F7 -->|imports| F5
-    F11 -->|imports| F5
     F11 -->|imports| F0
-    F12 -->|imports| F5
+    F11 -->|imports| F5
     F12 -->|imports| F0
-    F13 -->|imports| F5
+    F12 -->|imports| F5
     F13 -->|imports| F0
+    F13 -->|imports| F5
     F14 -->|imports| F0
-    F15 -->|imports| F5
     F15 -->|imports| F0
+    F15 -->|imports| F5
     F16 -->|imports| F5
     F17 -->|imports| F5
     F18 -->|imports| F1
