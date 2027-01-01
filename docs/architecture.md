@@ -7,16 +7,16 @@
 ```mermaid
 graph LR
     subgraph External Dependencies
-        E0["functools"]
-        E1["uuid"]
-        E2["signal"]
-        E3["torch"]
-        E4["unittest"]
-        E5["math"]
-        E6["socket"]
+        E0["builtins"]
+        E1["subprocess"]
+        E2["threading"]
+        E3["http"]
+        E4["hashlib"]
+        E5["torch"]
+        E6["httpx"]
         E7["time"]
-        E8["argparse"]
-        E9["subprocess"]
+        E8["fastapi"]
+        E9["collections"]
     end
     subgraph Core System
         API["FastAPI App"]
@@ -30,101 +30,101 @@ graph LR
 
 ```mermaid
 graph TD
-    F0["inference.py"]
-    click F0 "inference.py" "Go to source"
-    F1["app.py"]
-    click F1 "app.py" "Go to source"
-    F2["frontend_test.py"]
-    click F2 "frontend_test.py" "Go to source"
-    F3["streamlit_app.py"]
-    click F3 "streamlit_app.py" "Go to source"
-    F4["validate.py"]
-    click F4 "validate.py" "Go to source"
-    F5["__init__.py"]
-    click F5 "env/__init__.py" "Go to source"
-    F6["prompt_optimizer.py"]
-    click F6 "env/prompt_optimizer.py" "Go to source"
-    F7["llm_services.py"]
-    click F7 "env/llm_services.py" "Go to source"
-    F8["models.py"]
-    click F8 "env/models.py" "Go to source"
-    F9["tasks.py"]
-    click F9 "env/tasks.py" "Go to source"
-    F10["corpus.py"]
-    click F10 "env/corpus.py" "Go to source"
-    F11["environment.py"]
-    click F11 "env/environment.py" "Go to source"
-    F12["retriever.py"]
-    click F12 "env/retriever.py" "Go to source"
-    F13["graders.py"]
-    click F13 "env/graders.py" "Go to source"
-    F14["llm_runtime.py"]
-    click F14 "env/llm_runtime.py" "Go to source"
-    F15["context_tuner.py"]
-    click F15 "env/context_tuner.py" "Go to source"
-    F16["test_context_tuner_coverage.py"]
-    click F16 "tests/test_context_tuner_coverage.py" "Go to source"
-    F17["test_graders.py"]
-    click F17 "tests/test_graders.py" "Go to source"
-    F18["test_api.py"]
-    click F18 "tests/test_api.py" "Go to source"
-    F19["test_fallback_logic.py"]
-    click F19 "tests/test_fallback_logic.py" "Go to source"
-    F20["test_inference.py"]
-    click F20 "tests/test_inference.py" "Go to source"
-    F21["test_llm_features.py"]
-    click F21 "tests/test_llm_features.py" "Go to source"
-    F22["test_prompt_optimizer.py"]
-    click F22 "tests/test_prompt_optimizer.py" "Go to source"
-    F23["test_llm_runtime.py"]
-    click F23 "tests/test_llm_runtime.py" "Go to source"
-    F24["test_environment_extra.py"]
-    click F24 "tests/test_environment_extra.py" "Go to source"
-    F25["test_corpus.py"]
-    click F25 "tests/test_corpus.py" "Go to source"
-    F26["test_inference_proxy.py"]
-    click F26 "tests/test_inference_proxy.py" "Go to source"
-    F27["test_streamlit_app.py"]
-    click F27 "tests/test_streamlit_app.py" "Go to source"
-    F28["test_server_app.py"]
-    click F28 "tests/test_server_app.py" "Go to source"
-    F29["test_environment.py"]
-    click F29 "tests/test_environment.py" "Go to source"
-    F30["test_inference_coverage.py"]
-    click F30 "tests/test_inference_coverage.py" "Go to source"
-    F31["app.py"]
-    click F31 "server/app.py" "Go to source"
-    F32["__init__.py"]
-    click F32 "server/__init__.py" "Go to source"
-    F0 -->|imports| F5
-    F1 -->|imports| F5
-    F4 -->|imports| F14
-    F6 -->|imports| F0
-    F6 -->|imports| F5
-    F7 -->|imports| F5
+    F0["app.py"]
+    click F0 "app.py" "Go to source"
+    F1["streamlit_app.py"]
+    click F1 "streamlit_app.py" "Go to source"
+    F2["validate.py"]
+    click F2 "validate.py" "Go to source"
+    F3["inference.py"]
+    click F3 "inference.py" "Go to source"
+    F4["frontend_test.py"]
+    click F4 "frontend_test.py" "Go to source"
+    F5["test_graders.py"]
+    click F5 "tests/test_graders.py" "Go to source"
+    F6["test_llm_runtime.py"]
+    click F6 "tests/test_llm_runtime.py" "Go to source"
+    F7["test_prompt_optimizer.py"]
+    click F7 "tests/test_prompt_optimizer.py" "Go to source"
+    F8["test_api.py"]
+    click F8 "tests/test_api.py" "Go to source"
+    F9["test_server_app.py"]
+    click F9 "tests/test_server_app.py" "Go to source"
+    F10["test_environment.py"]
+    click F10 "tests/test_environment.py" "Go to source"
+    F11["test_fallback_logic.py"]
+    click F11 "tests/test_fallback_logic.py" "Go to source"
+    F12["test_environment_extra.py"]
+    click F12 "tests/test_environment_extra.py" "Go to source"
+    F13["test_inference_proxy.py"]
+    click F13 "tests/test_inference_proxy.py" "Go to source"
+    F14["test_context_tuner_coverage.py"]
+    click F14 "tests/test_context_tuner_coverage.py" "Go to source"
+    F15["test_llm_features.py"]
+    click F15 "tests/test_llm_features.py" "Go to source"
+    F16["test_inference.py"]
+    click F16 "tests/test_inference.py" "Go to source"
+    F17["test_corpus.py"]
+    click F17 "tests/test_corpus.py" "Go to source"
+    F18["test_inference_coverage.py"]
+    click F18 "tests/test_inference_coverage.py" "Go to source"
+    F19["test_streamlit_app.py"]
+    click F19 "tests/test_streamlit_app.py" "Go to source"
+    F20["__init__.py"]
+    click F20 "env/__init__.py" "Go to source"
+    F21["corpus.py"]
+    click F21 "env/corpus.py" "Go to source"
+    F22["environment.py"]
+    click F22 "env/environment.py" "Go to source"
+    F23["tasks.py"]
+    click F23 "env/tasks.py" "Go to source"
+    F24["graders.py"]
+    click F24 "env/graders.py" "Go to source"
+    F25["retriever.py"]
+    click F25 "env/retriever.py" "Go to source"
+    F26["prompt_optimizer.py"]
+    click F26 "env/prompt_optimizer.py" "Go to source"
+    F27["llm_runtime.py"]
+    click F27 "env/llm_runtime.py" "Go to source"
+    F28["models.py"]
+    click F28 "env/models.py" "Go to source"
+    F29["llm_services.py"]
+    click F29 "env/llm_services.py" "Go to source"
+    F30["context_tuner.py"]
+    click F30 "env/context_tuner.py" "Go to source"
+    F31["__init__.py"]
+    click F31 "server/__init__.py" "Go to source"
+    F32["app.py"]
+    click F32 "server/app.py" "Go to source"
+    F0 -->|imports| F10
+    F2 -->|imports| F6
+    F3 -->|imports| F10
+    F3 -->|imports| F1
+    F5 -->|imports| F10
+    F6 -->|imports| F10
+    F7 -->|imports| F10
+    F8 -->|imports| F0
     F11 -->|imports| F0
-    F11 -->|imports| F5
-    F12 -->|imports| F0
-    F12 -->|imports| F5
-    F13 -->|imports| F0
-    F13 -->|imports| F5
-    F14 -->|imports| F0
+    F12 -->|imports| F10
+    F13 -->|imports| F6
+    F14 -->|imports| F10
     F15 -->|imports| F0
-    F15 -->|imports| F5
-    F16 -->|imports| F5
-    F17 -->|imports| F5
-    F18 -->|imports| F1
+    F16 -->|imports| F3
+    F17 -->|imports| F10
+    F18 -->|imports| F3
     F19 -->|imports| F1
-    F20 -->|imports| F0
-    F21 -->|imports| F1
-    F22 -->|imports| F5
-    F23 -->|imports| F5
-    F24 -->|imports| F5
-    F25 -->|imports| F5
-    F26 -->|imports| F14
-    F27 -->|imports| F3
-    F29 -->|imports| F5
-    F30 -->|imports| F0
-    F31 -->|imports| F1
+    F22 -->|imports| F10
+    F22 -->|imports| F1
+    F24 -->|imports| F10
+    F24 -->|imports| F1
+    F25 -->|imports| F10
+    F25 -->|imports| F1
+    F26 -->|imports| F10
+    F26 -->|imports| F1
+    F27 -->|imports| F1
+    F29 -->|imports| F10
+    F30 -->|imports| F10
+    F30 -->|imports| F1
+    F32 -->|imports| F0
 ```
 
