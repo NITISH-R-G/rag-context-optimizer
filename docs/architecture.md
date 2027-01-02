@@ -7,16 +7,16 @@
 ```mermaid
 graph LR
     subgraph External Dependencies
-        E0["builtins"]
-        E1["subprocess"]
-        E2["threading"]
-        E3["http"]
-        E4["hashlib"]
-        E5["torch"]
-        E6["httpx"]
-        E7["time"]
-        E8["fastapi"]
-        E9["collections"]
+        E0["unittest"]
+        E1["argparse"]
+        E2["math"]
+        E3["openai"]
+        E4["uuid"]
+        E5["socket"]
+        E6["pydantic"]
+        E7["builtins"]
+        E8["random"]
+        E9["streamlit"]
     end
     subgraph Core System
         API["FastAPI App"]
